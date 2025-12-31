@@ -1,0 +1,19 @@
+controller:
+  componentName: "jenkins-controller"
+  image:
+    repository: "jenkins/jenkins"
+    tag: "lts-jdk17"
+  numExecutors: 2
+  installPlugins:
+    - kubernetes:3909.v1f2c633d8591
+    - workflow-aggregator:590.v6a_d052e5a_a_b_5
+    - git:5.2.0
+    - configuration-as-code:1670.v56e8b_976d0f3
+    - sonar:2.15
+    - blueocean:1.27.4
+  service:
+    type: NodePort
+    nodePort: 30000
+  admin:
+    username: "admin"
+    password: "admin_password_123" # Make this secure in production!

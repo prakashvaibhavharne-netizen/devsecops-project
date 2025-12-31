@@ -1,0 +1,13 @@
+replicaCount: 2
+
+image:
+  repository: devsecops-app
+  pullPolicy: Never # Local kind cluster will load image directly
+  tag: "latest"
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 3000
+
+nodeEnv: "production"
