@@ -34,9 +34,9 @@ A complete end-to-end DevSecOps pipeline running locally on Kubernetes (Kind) wi
 | Service | URL | Credentials |
 |---------|-----|-------------|
 | **Jenkins** | [http://localhost:30000](http://localhost:30000) | `admin` / `admin_password_123` |
-| **ArgoCD** | `kubectl port-forward svc/argocd-server -n argocd 8080:443` -> https://localhost:8080 | `admin` / (Get pass: `kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($input))`) |
+| **ArgoCD** | https://localhost:30001 (Accept Self-Signed Cert) | `admin` / `admin` |
 | **SonarQube** | `kubectl port-forward svc/sonarqube-sonarqube -n sonarqube 9000:9000` -> http://localhost:9000 | `admin` / `admin` (changeme) |
-| **Grafana** | `kubectl port-forward svc/monitoring-grafana -n monitoring 3000:80` -> http://localhost:3000 | `admin` / `prom-operator` |
+| **Grafana** | `kubectl port-forward svc/monitoring-grafana -n monitoring 3000:80` -> http://localhost:3000 | `admin` / `admin` |
 | **Prometheus** | `kubectl port-forward svc/monitoring-kube-prometheus-prometheus -n monitoring 9090:9090` -> http://localhost:9090 | N/A |
 | **App** | http://localhost:30003 (After deployment) | N/A |
 
